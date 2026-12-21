@@ -1,8 +1,20 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ôn công thức · Toán 12</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f6fa;color:#17294a;font:16px/1.55 system-ui;margin:0}main{max-width:930px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}header{margin-bottom:30px}strong{letter-spacing:2px;font-size:14px}strong i{background:#224ec4;padding:6px 10px;border-radius:10px;color:white}button,select{font:inherit;border:1px solid #cad4e5;background:white;color:inherit;padding:11px 16px;border-radius:13px;font-weight:600;cursor:pointer}button:disabled{cursor:default}button:enabled:hover{border-color:#345cf7;box-shadow:0 3px 12px #263b7015}.go{background:#244ac3;color:white;border-color:transparent}article{padding:clamp(16px,4vw,36px);background:white;border:1px solid #dae1ee;border-radius:24px;box-shadow:0 10px 36px #13264608}h1{font-size:clamp(24px,4vw,36px);line-height:1.25;margin:10px 0 20px;letter-spacing:-.7px}h2{font-size:22px;line-height:1.45}small,label{font-size:14px;color:#526580}input{accent-color:#244ac3}section{display:grid;grid-template-columns:32% 1fr;gap:24px;align-items:center;margin:18px 0}figure{margin:0;border-radius:18px;background-color:#eef4ff;background-image:radial-gradient(#cad9f5 1px,transparent 1px);background-size:16px 16px;text-align:center;color:#224aa9;font-weight:650;padding:15px}svg{width:100%;height:190px;display:block}#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#opts button{display:flex;align-items:center;text-align:left;gap:12px;font:21px Georgia,serif;overflow-wrap:anywhere;min-height:68px}b{font:600 14px system-ui;border-radius:8px;background:#edf1f9;padding:6px 10px;color:#36518b}.yes,.no{padding:16px;border-radius:14px;margin-bottom:14px}.yes,#opts .yes{background:#ddf8eb;color:#066445;border-color:#259472}.no,#opts .no{background:#fff0ed;color:#a33328;border-color:#df7464}#opts button{margin:0}progress{width:100%;accent-color:#2455d1;height:12px}footer{margin:18px 0}details{border-top:1px solid #dde4ef;padding:12px 0}summary{cursor:pointer}em{font:24px Georgia;color:#244ac3}p{margin:10px 0 18px}#tags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tag{font-size:14px;padding:8px 13px} @media(max-width:650px){section{grid-template-columns:1fr;gap:4px}svg{height:125px}main{padding:12px}figure{padding:7px}#opts{grid-template-columns:1fr;gap:8px}#opts button{min-height:48px;font-size:19px;padding:9px}header{margin-bottom:16px}h2{font-size:18px}button{font-size:14px}}
-#opts span{min-width:0}sup,sub{font-size:.72em}input[type=search]{width:100%;padding:12px;font:inherit;border:1px solid #cad4e5;border-radius:12px}summary{padding:6px 0}em{display:block;margin:10px 0;overflow-wrap:anywhere}section>*{min-width:0}#result strong{letter-spacing:normal;font-size:16px}h2{overflow-wrap:anywhere}.guide{border:1px solid #e4d7af;background:#fffbf1;border-radius:14px;margin:0 0 16px;padding:5px 15px;color:#694519}.guide summary{font-weight:650;cursor:pointer;min-height:40px;line-height:1.65}.guide p{margin:4px 0 12px;color:#403c38}.guide details{border-color:#ebdfbe;padding:4px 0}.guide summary:focus-visible{outline:2px solid #244ac3;outline-offset:2px}.guide[open]>summary{color:#805300}.levels{width:100%;font-weight:700;margin:12px 0 4px;color:#244ac3}.story{padding:14px 4px}.story summary{font-weight:650}.story a{color:#2148b7}#opts.words button{font:500 16px/1.45 system-ui}header>div{display:flex;flex-wrap:wrap;gap:5px}</style>
-<main><header><strong><i>∑</i> TOÁN 12</strong><div><button onclick="home()">Luyện tập</button> <button onclick="book()">Tra công thức</button> <button onclick="historyPage()">Lịch sử định lý</button></div></header><article id="app"></article><footer class="row"><label><input id="auto" type="checkbox" checked> Đúng thì chuyển sau 1 giây</label><small id="note">Tiến độ lưu trên trình duyệt này</small></footer></main>
+#opts span{min-width:0}sup,sub{font-size:.72em}input[type=search]{width:100%;padding:12px;font:inherit;border:1px solid #cad4e5;border-radius:12px}summary{padding:6px 0}em{display:block;margin:10px 0;overflow-wrap:anywhere}section>*{min-width:0}#result strong{letter-spacing:normal;font-size:16px}h2{overflow-wrap:anywhere}.guide{border:1px solid #e4d7af;background:#fffbf1;border-radius:14px;margin:0 0 16px;padding:5px 15px;color:#694519}.guide summary{font-weight:650;cursor:pointer;min-height:40px;line-height:1.65}.guide p{margin:4px 0 12px;color:#403c38}.guide details{border-color:#ebdfbe;padding:4px 0}.guide summary:focus-visible{outline:2px solid #244ac3;outline-offset:2px}.guide[open]>summary{color:#805300}.levels{width:100%;font-weight:700;margin:12px 0 4px;color:#244ac3}.story{padding:14px 4px}.story summary{font-weight:650}.story a{color:#2148b7}#opts.words button{font:500 16px/1.45 system-ui}header>div{display:flex;flex-wrap:wrap;gap:5px}
+.drawing{padding:0;max-width:100%}
+.zoom{display:block;width:100%;padding:6px 3px 9px;background:transparent;color:#204a9b;border:1px solid transparent;border-radius:18px;cursor:zoom-in}
+.zoom span{font-size:13px}
+.geo{height:auto;width:100%;max-height:220px}
+#geoDialog{width:min(620px,94vw);max-height:92dvh;padding:18px;border-radius:20px;border:1px solid #c1d5ed;color:#17294a}
+#geoDialog::backdrop{background:rgba(10,27,56,.55)}
+#geoDialog figure{margin:12px 0;padding:8px}
+#geoDialog .geo{max-height:56dvh}
+#geoDialog p{margin:10px 0 4px}
+details .drawing{max-width:320px;margin:12px auto}
+@media(max-width:650px){.zoom .geo{max-height:180px}.zoom{padding:4px}.zoom span{font-size:13px}}
+</style>
+<main><header><strong><i>∑</i> TOÁN 12</strong><div><button onclick="home()">Luyện tập</button> <button onclick="book()">Tra công thức</button> <button onclick="historyPage()">Lịch sử định lý</button></div></header><article id="app"></article><footer class="row"><label><input id="auto" type="checkbox" checked> Đúng thì chuyển sau 1 giây</label><small id="note">Tiến độ lưu trên trình duyệt này</small></footer></main><dialog id="geoDialog" aria-labelledby="geoTitle" aria-describedby="pointNotes"><div class="row"><strong id="geoTitle">HÌNH MINH HỌA</strong><button onclick="this.closest('dialog').close()">Đóng ×</button></div><figure id="largeArt"></figure><p id="pointNotes"></p><small>Hình vẽ minh họa, không dùng để đo độ dài hay góc.</small></dialog>
 <script>
 const names=['Diện tích đáy','Hộp và lăng trụ','Chóp và chóp cụt','Trụ và nón','Cầu và bán cầu','Lượng giác','Quy tắc đạo hàm','Đạo hàm cơ bản','Hàm hợp','Bài tập đạo hàm','1 · Nhận diện hình','2 · Đúng hay sai','3 · Dựng hình phụ','4 · Chọn cách giải'];
 const data=`0|tri|Tam giác đều cạnh a có diện tích bằng bao nhiêu?|a²√3/4|a²√3/2|a²/2|3a²/4|Đường cao bằng a√3/2. Lấy một nửa tích cạnh đáy và đường cao.|Kẻ đường cao từ một đỉnh. Chân đường cao chia cạnh đối diện thế nào?|Dùng Pythagore với cạnh huyền a và cạnh góc vuông a/2. Sau đó tính nửa tích đáy và chiều cao.
@@ -125,27 +137,197 @@ const data=`0|tri|Tam giác đều cạnh a có diện tích bằng bao nhiêu?|
 13|prism|Hai khối lăng trụ có diện tích đáy và chiều cao tương ứng bằng nhau, một đứng và một xiên. Cách nào giải thích vì sao thể tích bằng nhau?|So sánh diện tích lát cắt song song đáy ở mọi độ cao|So sánh riêng độ dài cạnh bên|So sánh chu vi đáy|So sánh diện tích xung quanh|Theo nguyên lý Cavalieri, hai khối cùng chiều cao có các lát cắt tương ứng bằng nhau về diện tích thì bằng nhau về thể tích.|Hình dung đẩy nghiêng một chồng giấy.|Mỗi tờ thay đổi vị trí nhưng diện tích của nó có đổi không?
 13|cone|Đổ đầy một nón rồi chuyển sang trụ cùng diện tích đáy và chiều cao. Cần bao nhiêu lần đổ đầy nón để đầy trụ?|3 lần|2 lần|4 lần|6 lần|Hai khối cùng B và h. Chia thể tích Bh của trụ cho Bh/3 của nón để tính số lần.|Hai khối có chung những đại lượng nào?|Lấy dung tích bình nhận chia cho dung tích mỗi lần đổ.
 13|ball|Một quả cầu bán kính R đặt vừa khít trong hình trụ bán kính R, cao 2R. Quả cầu chiếm bao nhiêu thể tích hình trụ?|2/3|1/3|1/2|3/4|Chia 4πR³/3 cho 2πR³. Các thừa số π và R³ triệt tiêu.|Đề hỏi tỉ số thể tích, không phải tỉ số chiều cao.|Tính thể tích trụ với h = 2R trước khi rút gọn.`.split('\n').map(s=>s.split('|'))
-const paths={
-tri:'M25 145L100 15L175 145Z',hex:'M20 85L60 16H140L180 85L140 154H60Z',trap:'M15 140L55 35H145L185 140Z',
-box:'M20 53L75 22H177V116L122 148H20ZM20 53H122L177 22M122 53V148',
-prism:'M12 76L40 48H121L188 97L160 125H79ZM12 76H93L121 48M93 76L160 125',
-tp:'M20 138L66 52L136 21L182 107L112 138ZM66 52L112 138M20 138L90 107L182 107M90 107L136 21',
-pyr:'M21 115L100 12L181 115L112 150ZM100 12L112 150',
-tet:'M24 137L74 20L179 137L24 137L74 103L179 137M74 20V103',
-cut:'M20 115L55 42L96 58L145 42L180 115L105 147ZM96 58L105 147M55 42L102 26L145 42'};
-function art(k){
-if(['abc','angle','d','chain'].includes(k)){
+function calculusArt(k){
+
 const pic={
-abc:'<path d="M25 140L78 25L177 140Z" fill="#d5e6ff"/><text x="70" y="20">A</text><text x="8" y="154">B</text><text x="182" y="154">C</text><text x="101" y="162">a</text><text x="140" y="78">b</text><text x="32" y="80">c</text>',
-angle:'<path d="M180 20L18 142H182M18 142L180 92M180 20V142" fill="none"/><path d="M65 107Q72 115 74 125" fill="none" stroke="#e8871a"/><text x="84" y="111">a − b</text>',
 d:'<path d="M14 130H190M42 155V13" stroke="#9daed6"/><path d="M16 145 Q96 145 176 17" fill="none"/><path d="M58 165L187 20.52" stroke="#db7623"/><circle cx="128" cy="82.28" r="4" fill="#254fb8"/><text x="54" y="51">f ′(x)</text>',
 chain:'<text x="43" y="37">x</text><path d="M51 46V81H79L72 74M79 81L72 88M108 95V131H135L128 124M135 131L128 138" fill="none"/><text x="89" y="87">u(x)</text><text x="142" y="137">f(u)</text>'}
 return '<svg aria-hidden="true" viewBox="0 0 205 174"><style>svg text{font:italic 19px Georgia;fill:#173b91;stroke:none}</style><g stroke="#2454bd" stroke-width="2.4">'+pic[k]+'</g></svg>'}
+// Geometry diagrams. Use the same point names throughout a question and its explanation.
+function art(k,id=-1,solved=false){
+  if(k==='d'||k==='chain')return calculusArt(k)
+  const blue='#2757ad',ink='#102f61',aux='#08786e',rust='#a54314',soft='#6785b0'
+  let body='',marks='',letters='',points=[]
+  function path(d,c=blue,dash=false,fill='none',w=2.2){
+    body+='<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'"'+(dash?' stroke-dasharray="5 5"':'')+'/>'
+  }
+  const line=(a,b,c=blue,dash=false)=>path('M'+a+'L'+b,c,dash)
+  const polygon=(ps,fill='#dbe9ff')=>path('M'+ps.join('L')+'Z','none',false,fill)
+  const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2]
+  function loop(ps){ps.forEach((p,i)=>line(p,ps[(i+1)%ps.length]))}
+  function txt(x,y,str,c=rust,size=18){
+    letters+='<text x="'+x+'" y="'+(y+size*.33)+'" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="'+size+'" font-weight="bold" font-style="italic" fill="'+c+'" stroke="#f5f9ff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+str+'</text>'
+  }
+  function dot(p,n,dx,dy,c=ink){
+    points.push(n)
+    marks+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.7" fill="'+c+'" stroke="white" stroke-width="1"/>'
+    txt(p[0]+dx,p[1]+dy,n,c,19)
+  }
+  const dash=(a,b)=>line(a,b,soft,true)
+  function ellipse(x,y,r,t,fill='#cfdef8',color=blue){
+    body+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+t+'" fill="'+fill+'" stroke="'+color+'" stroke-width="2.2"/>'
+  }
+  function base(y,r,t){
+    path('M'+(132-r)+' '+y+'a'+r+' '+t+' 0 1 0 '+(2*r)+' 0a'+r+' '+t+' 0 1 0 '+(-2*r)+' 0','none',false,'#c5dcff')
+    path('M'+(132-r)+' '+y+'a'+r+' '+t+' 0 0 1 '+(2*r)+' 0',soft,true)
+    path('M'+(132-r)+' '+y+'a'+r+' '+t+' 0 0 0 '+(2*r)+' 0')
+  }
+  if(k==='tri'||k==='abc'){
+    let A=[92,27],B=[30,169],C=[232,169]
+    if(id===0||id===-1)A=[132,28],B=[45,179],C=[219,179]
+    if(id===36)A=[48,164],B=[221,164],C=[100,74]
+    if(id===37)A=[39,158],B=[216,158],C=[188,72]
+    polygon([A,B,C]);loop([A,B,C])
+    if(id===36||id===37){
+      dot(A,'A',-13,10);dot(B,'B',14,9);dot(C,'C',1,-16)
+      txt(mid(B,C)[0]+16,mid(B,C)[1]-7,id===36?'a':'6');txt(mid(A,C)[0]-14,mid(A,C)[1]-6,id===36?'3':'b')
+      txt(mid(A,B)[0],181,id===36?'5':'c')
+      
+      txt(id===36?94:117,id===36?139:146,id===36?'60°':'30°',rust,15)
+    }else{
+      dot(A,'A',0,-15);dot(B,'B',-13,9);dot(C,'C',13,9)
+      txt(132,B[1]+17,'a')
+      if(id===0||id===-1){
+        const H=mid(B,C);line(A,H,aux,true);dot(H,'H',14,-13,aux);path('M122 179v-10h10',aux)
+        txt(73,100,'a');txt(191,100,'a')
+      }else{
+        txt(180,91,'b');txt(45,93,'c')
+        if(id===4)path('M202 169Q202 157 211 148',rust)
+      }
+    }
+  }else if(k==='hex'){
+    const p=[[41,105],[86.5,26],[177.5,26],[223,105],[177.5,184],[86.5,184]]
+    polygon(p);loop(p)
+    p.forEach(([x,y],i)=>{line([132,105],[x,y],soft,true);dot([x,y],'ABCDEF'[i],(x-132)*.19,(y-105)*.19)})
+    dot([132,105],'O',0,18,aux);txt(132,12,'a')
+  }else if(k==='trap'){
+    const p=[[78,45],[181,45],[232,167],[29,167]]
+    polygon(p);loop(p);line(p[0],[78,167],aux,true);path('M78 156h11v11',aux)
+    p.forEach((a,i)=>dot(a,'ABCD'[i],i===0||i===3?-12:12,i<2?-10:10))
+    dot([78,167],'H',0,17,aux);txt(133,29,'a');txt(133,184,'b');txt(94,105,'h')
+  }else if(k==='angle'){
+    const O=[27,166],A=[226,32],B=[226,107],C=[226,166]
+    polygon([O,A,B]);line(O,A);line(O,B);line(O,C);line(A,C,soft)
+    dot(O,'O',-10,14);dot(A,'A',13,-4);dot(B,'B',13,-2);dot(C,'C',12,9)
+    path('M87 166A60 60 0 0 0 77 132',aux);path('M127 166A100 100 0 0 0 123 138',rust)
+    txt(72,157,'a',aux,16);txt(144,153,'b',rust,16);txt(145,110,'a − b',ink,16)
+  }else if(k==='box'||k==='prism'||k==='tp'){
+    const tri=k==='tp',tilt=k==='prism',cube=id===11||id===7
+    const A=[tilt?86:cube?59:32,174], B=[tilt?231:cube?178:184,174]
+    const C=tri?[163,122]:[B[0]+(tilt?0:43),130],D=[A[0]+43,130]
+    if(tilt){B[0]=185;C[0]=228}
+    const lower=tri?[A,B,C]:[A,B,C,D],upper=lower.map(([x,y])=>[x-(tilt?55:0),y-98])
+    polygon([A,B,upper[1],upper[0]],'#e1edff');polygon([B,C,upper[2],upper[1]],'#c3dafa')
+    polygon(upper,id===7?'#f5f9ff':'#d6e6ff');loop(upper);line(A,B);line(B,C)
+    if(tri)dash(A,C)
+    else{dash(C,D);dash(D,A)}
+    lower.forEach((p,i)=>{
+      line(p,upper[i],i===3?soft:blue,i===3)
+      dot(p,'ABCD'[i],[-12,10,14,-12][i],[10,12,2,-8][i])
+      dot(upper[i],'ABCD'[i]+'′',[-13,10,12,-9][i],[-8,-10,-9,-14][i])
+    })
+    if(tilt){
+      const H=[upper[2][0],C[1]]
+      line(upper[2],H,aux,true);dot(H,'H',-11,12,aux)
+      txt(upper[2][0]-12,91,'h');if(id===8)txt(42,128,'l')
+    }else if(id!==107){
+      txt(mid(A,B)[0],192,id===100?'4':'a')
+      txt(A[0]-15,125,id===11?'a':id===5||id===6?'c':id===100?'7':'h')
+      if(!tri&&id!==9)txt(mid(B,C)[0]+15,159,cube?'a':'b')
+    }
+  }else if(k==='tet'||id===109||id===110){
+    const right=[17,97,105,113].includes(id),sp=id===109||id===110
+    let A=[116,28],B=[31,132],C=[99,183],D=[232,125]
+    if(sp){A=[132,28];B=[29,128];C=[92,181];D=[235,128]}
+    if(right){A=[131,27];C=[90,181]}
+    polygon([A,B,C]);polygon([A,C,D],'#c4d9fa');dash(B,D);loop([A,B,C,D]);line(A,C)
+    let ns=right?'OABC':sp?'SBAC':'ABCD'
+    ;[A,B,C,D].forEach((p,i)=>dot(p,ns[i],[0,-14,-6,14][i],[-15,3,15,2][i]))
+    if(id===17){txt(63,71,'a');txt(96,86,'b');txt(200,74,'c')}
+    if(id===109)path('M80 171l17 -6l12 10',aux)
+    if(id===113||id===110||id===109&&solved){
+      const H=[A[0],id===109?128:146]
+      line(A,H,aux,true);dot(H,'H',14,1,aux)
+    }
+    const G=mid(mid(A,B),mid(C,D))
+    if(id===102||id===108&&solved){
+      let I=mid(A,id===102?B:D),J=mid(C,id===102?D:B)
+      line(I,J,aux,true);dot(I,'I',id===102?-13:14,-8,aux);dot(J,'J',id===102?10:-10,13,aux)
+    }
+    if([114,115,116].includes(id)){
+      const M=[151,92]
+      ;[A,B,C,D].forEach(p=>line(M,p,rust,true));dot(M,'M',15,-5,rust)
+    }
+    if(id===116||id===103||(id===102||id===114)&&solved)dot(G,'G',5,-15,aux)
+  }else if(k==='pyr'||k==='cut'){
+    const a=[27,145],b=[177,183],c=[237,132],d=[87,94],O=mid(a,c),S=[132,28]
+    const p=[a,b,c,d],q=p.map(([x,y])=>[132+(x-132)*.57,50+(y-O[1])*.57])
+    let cut=k==='cut'
+    polygon([a,b,...(cut?[q[1],q[0]]:[S])]);polygon([b,c,...(cut?[q[2],q[1]]:[S])],'#bfd7ff')
+    if(cut){polygon(q,'#e3edff');loop(q)}
+    line(a,b);line(b,c);dash(c,d);dash(d,a)
+    p.forEach((v,i)=>{
+      line(v,cut?q[i]:S,i===3?soft:blue,i===3)
+      dot(v,'ABCD'[i],[-13,4,14,-15][i],[6,15,3,-3][i])
+      if(cut)dot(q[i],'ABCD'[i]+'′',[-15,6,17,-8][i],[-6,-12,-7,-12][i])
+    })
+    if(!cut)dot(S,'S',0,-15)
+    if(id===13||id===16){
+      const M=mid(a,b),N=cut?mid(q[0],q[1]):S
+      line(M,N,aux);dot(M,'M',-3,16,aux);if(cut)dot(N,'N',0,-16,aux)
+      txt(mid(M,N)[0]+13,mid(M,N)[1],'d')
+    }else if(!cut||id===15){
+      if(id===99||id===111||id===14){dash(a,c);dash(b,d)}
+      line(cut?[132,50]:S,O,aux,true)
+      dot(O,id===106||id===12?'H':'O',-14,12,aux)
+      if(cut)dot([132,50],'O′',14,-5,aux)
+      if([12,14,15,111].includes(id))txt(118,81,'h')
+      if([14,111].includes(id)){txt(95,181,'a');txt(67,63,'b')}
+    }
+  }else if(k==='circle'||k==='ball'||k==='half'){
+    const half=k==='half',y=half?149:105,R=half?91:78
+    if(id===119){
+      polygon([[54,31],[210,31],[210,179],[54,179]],'#d8eaff')
+      line([54,31],[54,179]);line([210,31],[210,179]);base(179,78,24)
+    }
+    if(half)path('M41 149A91 91 0 0 1 223 149',blue,false,'#dae9ff')
+    else ellipse(132,y,R,R,'#dfebff')
+    if(id===112){
+      base(149,62,15);ellipse(132,61,62,15,'#c3dafa');line([70,61],[70,149]);line([194,61],[194,149])
+    }else if(k!=='circle')base(y,R,half?23:19)
+    if(id===119)ellipse(132,31,78,24,'none')
+    line([132,y],[132+R,y],rust)
+    dot([132,y],'O',-14,-9,aux);dot([132+R,y],'A',15,0);txt(168,y-9,k==='circle'?'r':'R')
+  }else if(['cone','fr','cyl'].includes(k)){
+    const cone=k==='cone',tr=k==='cyl',top=cone?0:tr?85:46,T=[132,cone?27:45],O=[132,158],A=[217,158],B=[132+top,T[1]]
+    polygon([[47,158],A,B,[132-top,T[1]]])
+    base(158,85,25);line([47,158],[132-top,T[1]]);line(A,B)
+    if(!cone){ellipse(132,45,top,tr?25:16,'#cfe2ff');line(T,B,rust);dot(B,'B',15,0);if(!tr)txt(155,18,'r',rust,16)}
+    line(T,O,aux,true);line(O,A,rust);path('M132 147h11v11',aux)
+    dot(O,'O',-15,6,aux);dot(A,'A',14,4);dot(T,cone?'S':'O′',cone?0:-16,cone?-15:-3,cone?ink:aux)
+    txt(170,168,k==='fr'?'R':'r');txt(118,98,'h')
+    if(!tr)txt(mid(A,B)[0]+18,mid(A,B)[1],'l')
+  }
+  return '<svg class="geo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 210" role="img" aria-label="Hình minh họa với các điểm '+points.join(', ')+'" stroke-linecap="round" stroke-linejoin="round">'+body+marks+letters+'</svg>'
+}
 
-const e=(y,r,t)=>'<ellipse cx="100" cy="'+y+'" rx="'+r+'" ry="'+t+'"/>'
-let d=paths[k]?'<path d="'+paths[k]+'"/>':k==='circle'||k==='ball'?e(85,69,69)+(k==='ball'?e(85,69,19):''):k==='half'?'<path d="M25 115A75 75 0 0 1 175 115"/>'+e(115,75,21):'<path d="'+(k==='cone'?'M30 133L100 14L170 133':k==='cyl'?'M30 133V35H170V133':'M30 133L61 35H139L170 133')+'"/>'+e(133,70,19)+(k==='cone'?'':e(35,k==='cyl'?70:39,16))
-if(['cyl','cone','fr','tri','pyr'].includes(k))d+='<path stroke="#d77628" stroke-dasharray="5 4" fill="none" d="M100 '+(k==='cyl'||k==='fr'?35:15)+'V'+(k==='tri'?145:k==='pyr'?115:133)+'"/>'
-return '<svg aria-hidden="true" viewBox="0 0 200 170" stroke="#2454bd" stroke-width="2.4" stroke-linejoin="round" fill="#739ffa" fill-opacity=".24">'+d+'</svg>'}
+function geoNote(id,solved){
+  const notes={0:'AH là đường cao ứng với cạnh BC.',1:'O là tâm lục giác đều ABCDEF.',2:'OA là bán kính.',3:'AB và CD là hai đáy. AH là chiều cao.',4:'Hai cạnh BC và CA tạo góc C.',5:'Ba kích thước lần lượt là AB, BC và AA′.',6:'Ba kích thước lần lượt là AB, BC và AA′.',7:'Đáy ABCD là hình vuông. Bể hở ở phía trên.',8:'C′H là chiều cao. AA′ là cạnh bên.',9:'Đáy ABCD có chu vi P. Chiều cao là AA′.',10:'Hai đáy là ABC và A′B′C′.',12:'SH vuông góc với mặt đáy ABCD.',13:'M là trung điểm AB. SM là đường cao mặt bên SAB.',14:'SA là cạnh bên, O là tâm đáy và SO là chiều cao.',15:'OO′ đo khoảng cách giữa hai mặt đáy.',16:'M, N là trung điểm của AB và A′B′. MN là đường cao mặt bên.',17:'OA, OB, OC là ba cạnh đôi một vuông góc.',34:'Hai tia OA và OB lần lượt tạo với OC các góc a và b.',35:'O là vị trí quan sát. OC là phương ngang.',96:'AB và CD dài 40. AC và BD dài 50. AD và BC dài 60.',97:'Ba cạnh OA, OB, OC có chung đỉnh O.',98:'Các cặp cạnh đối là AB và CD, AC và BD, AD và BC.',99:'O là giao điểm hai đường chéo AC và BD.',100:'ABC và A′B′C′ là hai đáy. AA′ là cạnh bên.',101:'Đáy cũ là ABCD, mặt cắt là A′B′C′D′.',102:'I, J là trung điểm của AB, CD.'+(solved?' G là trung điểm của IJ.':''),103:'G là trọng tâm của tứ diện ABCD.',104:'Ba cặp cạnh đối là AB và CD, AC và BD, AD và BC.',105:'Góc tam diện vuông tại O đối diện mặt ABC.',106:'H là chân đường cao từ S xuống đáy.',107:'Hình minh họa là một trường hợp của hình hộp ABCD.A′B′C′D′.',108:solved?'I là trung điểm AD và J là trung điểm BC.':'Tìm đoạn vuông góc chung của AD và BC.',109:'Đáy ABC vuông tại A.'+(solved?' H là trung điểm BC.':''),110:'H là chân đường cao từ S xuống mặt phẳng (ABC).',111:'O là tâm đáy, AB là cạnh đáy, SA là cạnh bên.',112:'O là tâm cầu. OA là bán kính cầu.',113:'H là hình chiếu vuông góc của O lên mặt phẳng (ABC).',114:'M là điểm thay đổi trong khối tứ diện.'+(solved?' G là trọng tâm.':''),115:'M nằm trong khối tứ diện. Bốn nét màu cam biểu diễn các thanh gia cố.',116:'G là trọng tâm, M là điểm đang xét. Bốn đoạn màu cam nối M với các đỉnh.',117:'Hình minh họa lăng trụ xiên, C′H là chiều cao.',118:'Nón có chiều cao SO và bán kính đáy OA.',119:'O là tâm cầu, OA cũng là bán kính trụ.'}
+  const generic={abc:'Các cạnh a, b, c lần lượt là BC, CA, AB.',cone:'SO là chiều cao, OA là bán kính và SA là đường sinh.',cyl:'Hai đáy có tâm O và O′. OA là bán kính và OO′ là chiều cao.',fr:'OA, O′B là hai bán kính, OO′ là chiều cao và AB là đường sinh.',half:'O là tâm của đáy tròn. OA là bán kính.',ball:'O là tâm cầu, OA là bán kính.',box:'Đáy dưới là ABCD và đáy trên là A′B′C′D′.'}
+  return notes[id]||generic[data[id][1]]||''
+}
+function figureFor(i,solved=false){
+  const k=data[i][1]
+  if(k==='d'||k==='chain')return '<figure>'+art(k)+'</figure>'
+  return '<figure class="drawing"><button type="button" class="zoom" onclick="enlarge('+i+','+solved+')" aria-haspopup="dialog" aria-label="Phóng to hình câu hỏi">'+art(k,i,solved)+'<span>⤢ Phóng to hình</span></button></figure>'
+}
+function enlarge(i,solved){
+  clearTimeout(timer)
+  const dlg=$('geoDialog')
+  $('largeArt').innerHTML=art(data[i][1],i,solved)
+  $('pointNotes').textContent=geoNote(i,solved)
+  dlg.showModal()
+}
 const $=id=>document.getElementById(id),app=$('app'),all=data.map((_,i)=>i),key='toan12.geo.v1'
 let wrong=new Set(),seen=new Set(),topic=-1,deck=[],pos,score,timer,locked,choices
 try{let v=JSON.parse(localStorage.getItem(key));if(v){wrong=new Set(v.w);seen=new Set(v.s);$('auto').checked=v.a}}catch{}
@@ -168,7 +350,7 @@ function tabs(f){return '<div id="tags">'+['Tất cả',...names].map((n,i)=>(i=
 function review(){return wrong.size?'<button onclick="start([...wrong])">Ôn câu sai ('+wrong.size+')</button>':''}
 function home(){clearTimeout(timer);locked=true;app.innerHTML='<small>ÔN CÔNG THỨC &nbsp; / &nbsp; '+data.length+' CÂU</small><section><figure>'+art(['cone','tri','box','pyr','cone','ball','abc','d','d','chain','chain','tet','box','pyr','ball'][topic+1])+'</figure><div><h1>Hình học, lượng giác và đạo hàm</h1>Thử đọc công thức trước khi nhìn đáp án. Chọn một chủ đề hoặc trộn câu hỏi từ nhiều chủ đề.<p>Đã làm '+seen.size+'/'+all.length+' câu · Cần ôn '+wrong.size+' câu</p><progress max="'+all.length+'" value="'+seen.size+'"></progress></div></section>'+tabs('home')+'<div class="row"><button class="go" onclick="start(pool())">Luyện '+pool().length+' câu →</button>'+(pool().length>10?'<button onclick="start(mix(pool()).slice(0,10))">10 câu ngẫu nhiên</button>':'')+review()+'</div>'}
 function note(g){return +g>=6&&+g<=9?'<small>u, v, w là các hàm khả vi của x. Góc tính bằng radian. Xét nơi công thức xác định, với cơ số logarit dương khác 1.</small>':''}
-function book(){clearTimeout(timer);locked=true;app.innerHTML='<h1>Sổ công thức</h1>'+tabs('book')+(topic<0||(topic>=6&&topic<=9)?note(6):'')+'<p><input type="search" aria-label="Tìm công thức" placeholder="Tìm theo tên hoặc ký hiệu…" oninput="filterBook(this.value)"></p>'+pool().map(i=>'<details><summary><small>'+names[data[i][0]]+' · </small>'+data[i][2]+'</summary><em>'+data[i][3]+'</em><p>'+data[i][7]+'</p>'+origin(i)+'</details>').join('')}
+function book(){clearTimeout(timer);locked=true;app.innerHTML='<h1>Sổ công thức</h1>'+tabs('book')+(topic<0||(topic>=6&&topic<=9)?note(6):'')+'<p><input type="search" aria-label="Tìm công thức" placeholder="Tìm theo tên hoặc ký hiệu…" oninput="filterBook(this.value)"></p>'+pool().map(i=>'<details><summary><small>'+names[data[i][0]]+' · </small>'+data[i][2]+'</summary>'+([6,7,8,9].includes(+data[i][0])?'':figureFor(i,true))+'<em>'+data[i][3]+'</em><p>'+data[i][7]+'</p>'+origin(i)+'</details>').join('')}
 function filterBook(s){for(const el of app.querySelectorAll(':scope > details'))el.hidden=!el.textContent.toLowerCase().includes(s.trim().toLowerCase())}
 function start(a){clearTimeout(timer);deck=mix(a);score=pos=0;show()}
 function guide(id){
@@ -180,12 +362,13 @@ function show(){
 locked=false
 let [g,k,q,...rest]=data[deck[pos]]
 choices=+g===11?['Đúng','Sai']:mix(rest.slice(0,4))
-app.innerHTML='<div class="row"><small>Câu '+(pos+1)+' / '+deck.length+'</small><b>Đúng '+score+'</b></div><progress max="'+deck.length+'" value="'+pos+'"></progress><section><figure>'+art(k)+'</figure><div><small>'+names[g]+'</small><h2>'+q+'</h2>'+note(g)+'</div></section>'+guide(deck[pos])+'<div id="opts" class="'+(+g>=10?'words':'')+'">'+choices.map((c,i)=>'<button onclick="pick('+i+')"><b>'+'ABCD'[i]+'</b>'+ '<span>'+c+'</span></button>').join('')+'</div><div aria-live="polite" id="result" style="margin-top:16px"></div>'
+app.innerHTML='<div class="row"><small>Câu '+(pos+1)+' / '+deck.length+'</small><b>Đúng '+score+'</b></div><progress max="'+deck.length+'" value="'+pos+'"></progress><section><div id="questionArt">'+figureFor(deck[pos])+'</div><div><small>'+names[g]+'</small><h2>'+q+'</h2>'+note(g)+'</div></section>'+guide(deck[pos])+'<div id="opts" class="'+(+g>=10?'words':'')+'">'+choices.map((c,i)=>'<button onclick="pick('+i+')"><b>'+'ABCD'[i]+'</b>'+ '<span>'+c+'</span></button>').join('')+'</div><div aria-live="polite" id="result" style="margin-top:16px"></div>'
 window.scrollTo(0,0)}
 function pick(i){
 if(locked)return
 locked=true
 let id=deck[pos],q=data[id],ok=choices[i]===q[3]
+if(id===102||id===108||id===109||id===114)$('questionArt').innerHTML=figureFor(id,true)
 seen.add(id)
 if(ok){score++;wrong.delete(id)}else wrong.add(id)
 save()
@@ -193,6 +376,6 @@ Array.from($('opts').children).forEach((b,j)=>{b.disabled=true;b.className=choic
 $('result').innerHTML='<div class="'+(ok?'yes':'no')+'"><strong>'+(ok?'Đúng rồi!':'Đáp án đúng là '+q[3])+'</strong><br>'+q[7]+origin(id)+'</div><button class="go" onclick="next()">'+(pos+1===deck.length?'Xem kết quả':'Câu tiếp theo →')+'</button>'
 if(ok&&$('auto').checked){timer=setTimeout(next,1000);const detail=$('result').querySelector('.story');if(detail)detail.addEventListener('click',()=>clearTimeout(timer))}else $('result').scrollIntoView({block:'nearest'})}
 function next(){clearTimeout(timer);if(++pos<deck.length)return show()
-app.innerHTML='<small>KẾT QUẢ LƯỢT NÀY</small><h1>Đúng '+score+' / '+deck.length+' câu</h1><div class="row">'+review()+'<button class="go" onclick="start(deck)">Làm lại</button><button onclick="home()">Đổi chủ đề</button></div><p>Các câu còn sai từ mọi lượt được giữ lại đến khi bạn trả lời đúng.</p>'+deck.filter(i=>wrong.has(i)).map(i=>'<details><summary>'+data[i][2]+'</summary><em>'+data[i][3]+'</em><p>'+data[i][7]+'</p>'+origin(i)+'</details>').join('');window.scrollTo(0,0)}
+app.innerHTML='<small>KẾT QUẢ LƯỢT NÀY</small><h1>Đúng '+score+' / '+deck.length+' câu</h1><div class="row">'+review()+'<button class="go" onclick="start(deck)">Làm lại</button><button onclick="home()">Đổi chủ đề</button></div><p>Các câu còn sai từ mọi lượt được giữ lại đến khi bạn trả lời đúng.</p>'+deck.filter(i=>wrong.has(i)).map(i=>'<details><summary>'+data[i][2]+'</summary>'+([6,7,8,9].includes(+data[i][0])?'':figureFor(i,true))+'<em>'+data[i][3]+'</em><p>'+data[i][7]+'</p>'+origin(i)+'</details>').join('');window.scrollTo(0,0)}
 home()
 </script></html>
