@@ -1,10 +1,10 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hình không gian · Toán 12</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ôn công thức · Toán 12</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f6fa;color:#17294a;font:16px/1.55 system-ui;margin:0}main{max-width:930px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}header{margin-bottom:30px}strong{letter-spacing:2px;font-size:14px}strong i{background:#224ec4;padding:6px 10px;border-radius:10px;color:white}button,select{font:inherit;border:1px solid #cad4e5;background:white;color:inherit;padding:11px 16px;border-radius:13px;font-weight:600;cursor:pointer}button:disabled{cursor:default}button:enabled:hover{border-color:#345cf7;box-shadow:0 3px 12px #263b7015}.go{background:#244ac3;color:white;border-color:transparent}article{padding:clamp(16px,4vw,36px);background:white;border:1px solid #dae1ee;border-radius:24px;box-shadow:0 10px 36px #13264608}h1{font-size:clamp(24px,4vw,36px);line-height:1.25;margin:10px 0 20px;letter-spacing:-.7px}h2{font-size:22px;line-height:1.45}small,label{font-size:14px;color:#526580}input{accent-color:#244ac3}section{display:grid;grid-template-columns:32% 1fr;gap:24px;align-items:center;margin:18px 0}figure{margin:0;border-radius:18px;background-color:#eef4ff;background-image:radial-gradient(#cad9f5 1px,transparent 1px);background-size:16px 16px;text-align:center;color:#224aa9;font-weight:650;padding:15px}svg{width:100%;height:190px;display:block}#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#opts button{display:flex;align-items:center;text-align:left;gap:12px;font:21px Georgia,serif;overflow-wrap:anywhere;min-height:68px}b{font:600 14px system-ui;border-radius:8px;background:#edf1f9;padding:6px 10px;color:#36518b}.yes,.no{padding:16px;border-radius:14px;margin-bottom:14px}.yes,#opts .yes{background:#ddf8eb;color:#066445;border-color:#259472}.no,#opts .no{background:#fff0ed;color:#a33328;border-color:#df7464}#opts button{margin:0}progress{width:100%;accent-color:#2455d1;height:12px}footer{margin:18px 0}details{border-top:1px solid #dde4ef;padding:12px 0}summary{cursor:pointer}em{font:24px Georgia;color:#244ac3}p{margin:10px 0 18px}#tags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tag{font-size:14px;padding:8px 13px} @media(max-width:650px){section{grid-template-columns:1fr;gap:4px}svg{height:125px}main{padding:12px}figure{padding:7px}#opts{grid-template-columns:1fr;gap:8px}#opts button{min-height:48px;font-size:19px;padding:9px}header{margin-bottom:16px}h2{font-size:18px}button{font-size:14px}}
-</style>
+#opts span{min-width:0}sup,sub{font-size:.72em}input[type=search]{width:100%;padding:12px;font:inherit;border:1px solid #cad4e5;border-radius:12px}summary{padding:6px 0}em{display:block;margin:10px 0;overflow-wrap:anywhere}section>*{min-width:0}#result strong{letter-spacing:normal;font-size:16px}h2{overflow-wrap:anywhere}</style>
 <main><header><strong><i>∑</i> TOÁN 12</strong><div><button onclick="home()">Luyện tập</button> <button onclick="book()">Tra công thức</button></div></header><article id="app"></article><footer class="row"><label><input id="auto" type="checkbox" checked> Đúng thì chuyển sau 1 giây</label><small id="note">Tiến độ lưu trên trình duyệt này</small></footer></main>
 <script>
-const names=['Diện tích đáy','Hộp và lăng trụ','Chóp và chóp cụt','Trụ và nón','Cầu và bán cầu'];
+const names=['Diện tích đáy','Hộp và lăng trụ','Chóp và chóp cụt','Trụ và nón','Cầu và bán cầu','Lượng giác','Quy tắc đạo hàm','Đạo hàm cơ bản','Hàm hợp','Bài tập đạo hàm'];
 const data=`0|tri|Tam giác đều cạnh a có diện tích bằng bao nhiêu?|a²√3/4|a²√3/2|a²/2|3a²/4|Đường cao bằng a√3/2. Lấy một nửa tích cạnh đáy và đường cao.
 0|hex|Lục giác đều cạnh a có diện tích bằng bao nhiêu?|3a²√3/2|a²√3/4|3a²|6a²√3|Chia từ tâm thành 6 tam giác đều cạnh a rồi cộng diện tích.
 0|circle|Diện tích hình tròn bán kính r là gì?|πr²|2πr|πr²/2|4πr²|Ghép các quạt nhỏ thành hình gần chữ nhật, đáy tiến tới πr và chiều cao tiến tới r.
@@ -36,7 +36,71 @@ const data=`0|tri|Tam giác đều cạnh a có diện tích bằng bao nhiêu?|
 4|ball|Khối cầu bán kính R có thể tích bằng gì?|4πR³/3|4πR²|2πR³/3|πR³/3|Khối cầu chiếm 2/3 thể tích khối trụ bao ngoài có bán kính R và chiều cao 2R.
 4|half|Bán cầu bán kính R có diện tích phần cong bằng gì?|2πR²|3πR²|4πR²|πR²|Phần cong chiếm một nửa mặt cầu. Chưa tính phần đáy phẳng.
 4|half|Bán cầu bán kính R tính cả đáy phẳng có diện tích bằng gì?|3πR²|2πR²|4πR²|πR²|Cộng mặt cong 2πR² với đáy tròn πR².
-4|half|Khối bán cầu bán kính R có thể tích bằng gì?|2πR³/3|4πR³/3|πR³/3|2πR²|Chia đôi thể tích khối cầu theo mặt phẳng qua tâm.`.split('\n').map(s=>s.split('|'))
+4|half|Khối bán cầu bán kính R có thể tích bằng gì?|2πR³/3|4πR³/3|πR³/3|2πR²|Chia đôi thể tích khối cầu theo mặt phẳng qua tâm.
+5|abc|Trong tam giác ABC, a, b, c đối diện A, B, C. Với R là bán kính ngoại tiếp, định lý sin viết thế nào?|a/sin A = b/sin B = c/sin C = 2R|a/sin A = b/sin B = c/sin C = R|a/cos A = b/cos B = c/cos C = 2R|a sin A = b sin B = c sin C = 2R|Ghép mỗi cạnh với sin góc đối diện. Tỉ số chung là đường kính đường tròn ngoại tiếp.
+5|abc|Theo định lý cosin, cạnh a đối diện góc A thỏa mãn công thức nào?|a² = b² + c² − 2bc cos A|a² = b² + c² + 2bc cos A|a² = b² + c² − 2bc sin A|a² = b² + c² − bc cos A|A là góc xen giữa b và c. Khi A vuông, cos A bằng 0 và ta được định lý Pythagore.
+5|angle|Khi các biểu thức xác định, tan(a − b) bằng gì?|(tan a − tan b)/(1 + tan a tan b)|(tan a − tan b)/(1 − tan a tan b)|(tan a + tan b)/(1 + tan a tan b)|tan a − tan b|Với hiệu hai góc, tử dùng dấu trừ và mẫu dùng dấu cộng. Cả hai tang phải xác định và mẫu phải khác 0.
+5|angle|Hai tia nhìn tạo với phương ngang các góc nhọn a và b. Nếu tan a = 2, tan b = 1/2 thì tan(a − b) bằng gì?|3/4|3/2|5/4|2/3|Tử là 2 − 1/2 = 3/2. Mẫu là 1 + 2·(1/2) = 2. Chia ra được 3/4.
+5|abc|Tam giác ABC có b = 3, c = 5 và A = 60°. Tìm cạnh a.|√19|19|√49|√34|a² = 9 + 25 − 2·3·5·(1/2) = 19. Lấy căn dương để tìm độ dài.
+5|abc|Trong tam giác ABC, a = 6 cm và A = 30°. Bán kính ngoại tiếp bằng bao nhiêu?|6 cm|12 cm|3 cm|1,5 cm|2R = 6/sin 30° = 12 cm. Đề hỏi bán kính nên chia đôi.
+6|d|Với C là hằng số, (C)′ bằng gì?|0|1|C|Cx|Hằng số không thay đổi khi x thay đổi.
+6|d|Đạo hàm của y = x là gì?|1|0|x|2x|Đường thẳng y = x có hệ số góc bằng 1.
+6|d|Với k là hằng số, (ku)′ bằng gì?|ku′|k′u′|u′|k + u′|Giữ hệ số cố định rồi đạo hàm u.
+6|d|(u + v)′ bằng gì?|u′ + v′|u′v′|u′v + uv′|u′ + v|Đạo hàm từng số hạng và giữ dấu cộng.
+6|d|(u − v)′ bằng gì?|u′ − v′|u′ + v′|u′v − uv′|u − v′|Giữ dấu trừ trước toàn bộ đạo hàm của v.
+6|d|(uv)′ bằng gì?|u′v + uv′|u′v′|u′v − uv′|u′ + v′|Lần lượt đạo hàm một thừa số, giữ nguyên thừa số kia rồi cộng.
+6|d|Với v ≠ 0, (u/v)′ bằng gì?|(u′v − uv′)/v²|(uv′ − u′v)/v²|u′/v′|(u′v − uv′)/v|Đạo hàm tử nhân mẫu trừ tử nhân đạo hàm mẫu, chia cho bình phương mẫu.
+6|d|Với cx+d ≠ 0, đạo hàm của (ax+b)/(cx+d) là gì?|(ad−bc)/(cx+d)²|(bc−ad)/(cx+d)²|(ad+bc)/(cx+d)²|a/(cx+d)|Quy tắc thương cho tử số a(cx+d) − c(ax+b). Hai hạng tử acx triệt tiêu.
+6|d|Đạo hàm cấp hai của f được định nghĩa thế nào?|f″ = (f′)′|f″ = (f′)²|f″ = 2f′|f″ = f(f(x))|Đạo hàm kết quả của lần đạo hàm thứ nhất thêm một lần.
+6|d|Với u, v, w là hàm của x, (uvw)′ bằng gì?|u′vw + uv′w + uvw′|u′v′w′|u′vw + uv′w|u′v′w + uv′w′|Mỗi hạng tử có đúng một thừa số được đạo hàm.
+8|chain|Nếu y = f(u) và u = g(x), y′ theo x bằng gì?|f′(g(x))·g′(x)|f′(g(x))|f′(x)·g(x)|f(g′(x))|Đạo hàm lớp ngoài tại giá trị bên trong, rồi nhân đạo hàm lớp trong.
+8|chain|Đạo hàm của f(g(h(x))) bằng gì?|f′(g(h(x)))·g′(h(x))·h′(x)|f′(g(h(x)))·h′(x)|f′(x)·g′(x)·h′(x)|f′(g′(h′(x)))|Đi từ ngoài vào trong. Mỗi lớp đóng góp một thừa số và giữ đúng đối số của lớp đó.
+8|chain|Với u và v cùng phụ thuộc x, u > 0, đạo hàm của u<sup>v</sup> là gì?|u<sup>v</sup>(v′ ln u + vu′/u)|vu<sup>v−1</sup>u′|u<sup>v</sup>v′ ln u|u<sup>v</sup>(v′ + u′)|Viết thành e<sup>v ln u</sup>. Đạo hàm số mũ bằng quy tắc tích.
+9|chain|Tìm đạo hàm của (3x² − 1)⁵.|30x(3x² − 1)⁴|5(3x² − 1)⁴|30x(3x² − 1)⁵|6x(3x² − 1)⁴|Lớp ngoài cho 5u⁴, lớp trong cho 6x. Nhân hai kết quả.
+9|chain|Tìm đạo hàm của √(1 + x²).|x/√(1+x²)|1/(2√(1+x²))|2x/√(1+x²)|x√(1+x²)|Lấy 2x chia cho hai lần căn. Rút gọn hệ số 2.
+9|chain|Tìm đạo hàm của sin²(3x).|6 sin(3x) cos(3x)|2 sin(3x) cos(3x)|6 cos²(3x)|−6 sin(3x) cos(3x)|Ba lớp lần lượt là bình phương, sin và 3x. Nhân 2 sin(3x), cos(3x) và 3.
+9|chain|Với x ≠ 2, tìm đạo hàm của 1 − m/(x − 2), m là hằng số.|m/(x−2)²|−m/(x−2)²|(m−2)/(x−2)²|1 + m/(x−2)²|Đạo hàm của 1 bằng 0. Hai dấu âm từ phép trừ và đạo hàm nghịch đảo triệt tiêu.
+9|chain|Tìm đạo hàm của x²e<sup>−x</sup>.|(2x−x²)e<sup>−x</sup>|2xe<sup>−x</sup>|(2x+x²)e<sup>−x</sup>|−2xe<sup>−x</sup>|Dùng quy tắc tích. Đạo hàm của e<sup>−x</sup> là −e<sup>−x</sup>.
+9|chain|Trên khoảng cos x > 0, đạo hàm của ln(cos x) là gì?|−tan x|tan x|1/cos x|−sin x|Chia đạo hàm của cos x cho cos x, được −sin x/cos x.
+9|chain|Tìm đạo hàm của log₂(1+x²).|2x/((1+x²) ln 2)|2x/(1+x²)|2x ln 2/(1+x²)|1/((1+x²) ln 2)|Đạo hàm lớp trong là 2x. Đổi cơ số tạo thêm ln 2 dưới mẫu.
+9|chain|Cho g(2) = 3, g′(2) = −4, f′(2) = 5 và f′(3) = 7. Tính (f ∘ g)′(2).|−28|−20|21|7|Cần f′ tại g(2) = 3. Nhân f′(3) với g′(2) được 7·(−4).
+7|d|Với n nguyên dương, đạo hàm của x<sup>n</sup> là gì?|nx<sup>n−1</sup>|nx<sup>n</sup>|x<sup>n−1</sup>|nx<sup>n+1</sup>|Với n nguyên dương, đưa n xuống trước và giảm số mũ đi 1.
+8|chain|Với n nguyên dương, đạo hàm của u<sup>n</sup> là gì?|(nu<sup>n−1</sup>)·u′|nu<sup>n−1</sup>|(nu<sup>n</sup>)·u′|(u<sup>n−1</sup>)·u′|Với n nguyên dương, đưa n xuống trước và giảm số mũ đi 1. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Với x > 0 và α là hằng số thực, đạo hàm của x<sup>α</sup> là gì?|αx<sup>α−1</sup>|αx<sup>α</sup>|x<sup>α−1</sup>|x<sup>α</sup> ln α|Với α thực cố định và x > 0, hạ số mũ rồi giảm mũ đi 1.
+8|chain|Với u > 0 và α là hằng số thực, đạo hàm của u<sup>α</sup> là gì?|(αu<sup>α−1</sup>)·u′|αu<sup>α−1</sup>|(αu<sup>α</sup>)·u′|(u<sup>α−1</sup>)·u′|Với α thực cố định và u > 0, hạ số mũ rồi giảm mũ đi 1. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của 1/x là gì?|−1/x²|1/x²|−1/x|−2/x³|Với x ≠ 0, viết nghịch đảo thành lũy thừa mũ −1.
+8|chain|Đạo hàm của 1/u là gì?|(−1/u²)·u′|−1/u²|(1/u²)·u′|(−1/u)·u′|Với u ≠ 0, viết nghịch đảo thành lũy thừa mũ −1. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của √x là gì?|1/(2√x)|1/√x|√x/2|−1/(2√x)|Với x > 0, viết căn thành lũy thừa mũ 1/2.
+8|chain|Đạo hàm của √u là gì?|(1/(2√u))·u′|1/(2√u)|(1/√u)·u′|(√u/2)·u′|Với u > 0, viết căn thành lũy thừa mũ 1/2. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Với x ≠ 0, đạo hàm của ∛x là gì?|1/(3∛(x²))|1/(3∛x)|3∛(x²)|1/(2√x)|Với x ≠ 0, bình phương căn bậc ba rồi nhân 3 ở mẫu.
+8|chain|Với u ≠ 0, đạo hàm của ∛u là gì?|(1/(3∛(u²)))·u′|1/(3∛(u²))|(1/(3∛u))·u′|(3∛(u²))·u′|Với u ≠ 0, bình phương căn bậc ba rồi nhân 3 ở mẫu. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của sin x là gì?|cos x|−cos x|sin x|−sin x|Đạo hàm sin cho cos với dấu dương.
+8|chain|Đạo hàm của sin u là gì?|(cos u)·u′|cos u|(−cos u)·u′|(sin u)·u′|Đạo hàm sin cho cos với dấu dương. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của cos x là gì?|−sin x|sin x|cos x|−cos x|Đạo hàm cos có dấu âm trước sin.
+8|chain|Đạo hàm của cos u là gì?|(−sin u)·u′|−sin u|(sin u)·u′|(cos u)·u′|Đạo hàm cos có dấu âm trước sin. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của tan x là gì?|1/cos² x|−1/cos² x|1/sin² x|−1/sin² x|Khi cos x ≠ 0, cũng có thể viết hệ số này là 1 + tan² x.
+8|chain|Đạo hàm của tan u là gì?|(1/cos² u)·u′|1/cos² u|(−1/cos² u)·u′|(1/sin² u)·u′|Khi cos u ≠ 0, cũng có thể viết hệ số này là 1 + tan² u. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của cot x là gì?|−1/sin² x|1/sin² x|−1/cos² x|1/cos² x|Khi sin x ≠ 0, cũng có thể viết hệ số này là −(1 + cot² x).
+8|chain|Đạo hàm của cot u là gì?|(−1/sin² u)·u′|−1/sin² u|(1/sin² u)·u′|(−1/cos² u)·u′|Khi sin u ≠ 0, cũng có thể viết hệ số này là −(1 + cot² u). Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của e<sup>x</sup> là gì?|e<sup>x</sup>|xe<sup>x−1</sup>|e<sup>x−1</sup>|1/x|Hàm mũ cơ số e giữ nguyên khi đạo hàm theo số mũ.
+8|chain|Đạo hàm của e<sup>u</sup> là gì?|(e<sup>u</sup>)·u′|e<sup>u</sup>|(ue<sup>u−1</sup>)·u′|(e<sup>u−1</sup>)·u′|Hàm mũ cơ số e giữ nguyên khi đạo hàm theo số mũ. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của a<sup>x</sup> là gì?|a<sup>x</sup> ln a|a<sup>x</sup>/ln a|xa<sup>x−1</sup>|a<sup>x</sup> ln x|Cơ số a dương cố định. Viết a<sup>x</sup> thành e<sup>x ln a</sup> để nhớ thừa số ln a.
+8|chain|Đạo hàm của a<sup>u</sup> là gì?|(a<sup>u</sup> ln a)·u′|a<sup>u</sup> ln a|(a<sup>u</sup>/ln a)·u′|(ua<sup>u−1</sup>)·u′|Cơ số a dương cố định. Viết a<sup>u</sup> thành e<sup>u ln a</sup> để nhớ thừa số ln a. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của ln x là gì?|1/x|−1/x²|1/(x ln 10)|ln x|Logarit tự nhiên yêu cầu x > 0.
+8|chain|Đạo hàm của ln u là gì?|(1/u)·u′|1/u|(−1/u²)·u′|(1/(u ln 10))·u′|Logarit tự nhiên yêu cầu u > 0. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Đạo hàm của log<sub>a</sub> x là gì?|1/(x ln a)|(ln a)/x|1/x|1/(a ln x)|Với x > 0, a > 0 và a ≠ 1, đổi cơ số thành ln x / ln a.
+8|chain|Đạo hàm của log<sub>a</sub> u là gì?|(1/(u ln a))·u′|1/(u ln a)|((ln a)/u)·u′|(1/u)·u′|Với u > 0, a > 0 và a ≠ 1, đổi cơ số thành ln u / ln a. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Với x ≠ 0, đạo hàm của ∣x∣ là gì?|x/∣x∣|1|−1|1/∣x∣|Khi x ≠ 0, hệ số là 1 nếu x dương và −1 nếu x âm.
+8|chain|Với u ≠ 0, đạo hàm của ∣u∣ là gì?|(u/∣u∣)·u′|u/∣u∣|(1)·u′|(−1)·u′|Khi u ≠ 0, hệ số là 1 nếu u dương và −1 nếu u âm. Nhân thêm u′ vì u phụ thuộc x.
+7|d|Với x ≠ 0, đạo hàm của ln ∣x∣ là gì?|1/x|1/∣x∣|−1/x|−1/x²|Áp dụng với x ≠ 0, kể cả x âm. Dấu của x phải được giữ ở mẫu.
+8|chain|Với u ≠ 0, đạo hàm của ln ∣u∣ là gì?|(1/u)·u′|1/u|(1/∣u∣)·u′|(−1/u)·u′|Áp dụng với u ≠ 0, kể cả u âm. Dấu của u phải được giữ ở mẫu. Nhân thêm u′ vì u phụ thuộc x.
+6|d|Theo định nghĩa, f′(x) là giới hạn nào khi t → 0, nếu tồn tại hữu hạn?|[f(x+t)−f(x)]/t|[f(x+t)+f(x)]/t|[f(x+t)−f(x)]/x|f(x+t)/t|Lấy giới hạn của tỉ số giữa số gia của hàm và số gia của biến.
+6|d|Hàm ngược g của f thỏa g(b) = a, f′(a) ≠ 0. Nếu g khả vi tại b thì g′(b) bằng gì?|1/f′(a)|f′(a)|−f′(a)|1/f(a)|Đạo hàm hai vế của f(g(x)) = x tại b cho f′(a)g′(b) = 1.
+8|chain|Nếu u > 0 và n là số nguyên từ 2 trở lên, đạo hàm của căn bậc n của u là gì?|u′/(n·u<sup>(n−1)/n</sup>)|u′/(n·u<sup>(n+1)/n</sup>)|n·u<sup>1/n</sup>·u′|u<sup>1/n−1</sup>·u′|Viết thành lũy thừa mũ 1/n. Số mũ mới là 1/n − 1 = −(n−1)/n.
+8|chain|Đạo hàm của f(ax+b) với a ≠ 0 và a, b không đổi bằng gì?|a·f′(ax+b)|f′(ax+b)|a·f′(x)|f′(ax+b)/a|Lớp trong ax+b có đạo hàm bằng a.
+9|chain|Với x > 0, đạo hàm của x<sup>x</sup> là gì?|x<sup>x</sup>(1+ln x)|x<sup>x</sup>|x<sup>x</sup> ln x|x<sup>x−1</sup>|Viết thành e<sup>x ln x</sup>. Đạo hàm của x ln x bằng ln x + 1.
+9|chain|Tìm đạo hàm của 2<sup>sin x</sup>.|2<sup>sin x</sup> ln 2 · cos x|2<sup>sin x</sup> cos x|2<sup>cos x</sup> ln 2|−2<sup>sin x</sup> ln 2 · sin x|Cơ số 2 tạo thừa số ln 2. Đạo hàm của số mũ là cos x.
+9|chain|Tìm đạo hàm của (x² + 1)/(x − 1) với x ≠ 1.|(x²−2x−1)/(x−1)²|(x²−2x+1)/(x−1)²|2x|(1−x²)/(x−1)²|Khai triển tử số 2x(x−1) − (x²+1) rồi chia cho bình phương mẫu.`.split('\n').map(s=>s.split('|'))
 const paths={
 tri:'M25 145L100 15L175 145Z',hex:'M20 85L60 16H140L180 85L140 154H60Z',trap:'M15 140L55 35H145L185 140Z',
 box:'M20 53L75 22H177V116L122 148H20ZM20 53H122L177 22M122 53V148',
@@ -46,6 +110,14 @@ pyr:'M21 115L100 12L181 115L112 150ZM100 12L112 150',
 tet:'M24 137L74 20L179 137L24 137L74 103L179 137M74 20V103',
 cut:'M20 115L55 42L96 58L145 42L180 115L105 147ZM96 58L105 147M55 42L102 26L145 42'};
 function art(k){
+if(['abc','angle','d','chain'].includes(k)){
+const pic={
+abc:'<path d="M25 140L78 25L177 140Z" fill="#d5e6ff"/><text x="70" y="20">A</text><text x="8" y="154">B</text><text x="182" y="154">C</text><text x="101" y="162">a</text><text x="140" y="78">b</text><text x="32" y="80">c</text>',
+angle:'<path d="M180 20L18 142H182M18 142L180 92M180 20V142" fill="none"/><path d="M65 107Q72 115 74 125" fill="none" stroke="#e8871a"/><text x="84" y="111">a − b</text>',
+d:'<path d="M14 130H190M42 155V13" stroke="#9daed6"/><path d="M16 145 Q96 145 176 17" fill="none"/><path d="M58 165L187 20.52" stroke="#db7623"/><circle cx="128" cy="82.28" r="4" fill="#254fb8"/><text x="54" y="51">f ′(x)</text>',
+chain:'<text x="43" y="37">x</text><path d="M51 46V81H79L72 74M79 81L72 88M108 95V131H135L128 124M135 131L128 138" fill="none"/><text x="89" y="87">u(x)</text><text x="142" y="137">f(u)</text>'}
+return '<svg aria-hidden="true" viewBox="0 0 205 174"><style>svg text{font:italic 19px Georgia;fill:#173b91;stroke:none}</style><g stroke="#2454bd" stroke-width="2.4">'+pic[k]+'</g></svg>'}
+
 const e=(y,r,t)=>'<ellipse cx="100" cy="'+y+'" rx="'+r+'" ry="'+t+'"/>'
 let d=paths[k]?'<path d="'+paths[k]+'"/>':k==='circle'||k==='ball'?e(85,69,69)+(k==='ball'?e(85,69,19):''):k==='half'?'<path d="M25 115A75 75 0 0 1 175 115"/>'+e(115,75,21):'<path d="'+(k==='cone'?'M30 133L100 14L170 133':k==='cyl'?'M30 133V35H170V133':'M30 133L61 35H139L170 133')+'"/>'+e(133,70,19)+(k==='cone'?'':e(35,k==='cyl'?70:39,16))
 if(['cyl','cone','fr','tri','pyr'].includes(k))d+='<path stroke="#d77628" stroke-dasharray="5 4" fill="none" d="M100 '+(k==='cyl'||k==='fr'?35:15)+'V'+(k==='tri'?145:k==='pyr'?115:133)+'"/>'
@@ -59,14 +131,16 @@ function mix(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math
 function pool(){return all.filter(i=>topic<0||+data[i][0]===topic)}
 function tabs(f){return '<div id="tags">'+['Tất cả',...names].map((n,i)=>'<button class="tag '+(topic===i-1?'go':'')+'" onclick="topic='+(i-1)+';'+f+'()">'+n+'</button>').join('')+'</div>'}
 function review(){return wrong.size?'<button onclick="start([...wrong])">Ôn câu sai ('+wrong.size+')</button>':''}
-function home(){clearTimeout(timer);locked=true;app.innerHTML='<small>HÌNH HỌC KHÔNG GIAN &nbsp; / &nbsp; '+data.length+' CÂU</small><section><figure>'+art('cone')+'</figure><div><h1>Diện tích & thể tích</h1>Thử đọc công thức trước khi nhìn đáp án. Chọn một chủ đề hoặc luyện xen kẽ các hình.<p>Đã làm '+seen.size+'/'+all.length+' câu · Cần ôn '+wrong.size+' câu</p><progress max="'+all.length+'" value="'+seen.size+'"></progress></div></section>'+tabs('home')+'<div class="row"><button class="go" onclick="start(pool())">Luyện '+pool().length+' câu →</button>'+(pool().length>10?'<button onclick="start(mix(pool()).slice(0,10))">10 câu ngẫu nhiên</button>':'')+review()+'</div>'}
-function book(){clearTimeout(timer);locked=true;app.innerHTML='<h1>Sổ công thức</h1>'+tabs('book')+pool().map(i=>'<details><summary>'+data[i][2]+'</summary><em>'+data[i][3]+'</em><p>'+data[i][7]+'</p></details>').join('')}
+function home(){clearTimeout(timer);locked=true;app.innerHTML='<small>ÔN CÔNG THỨC &nbsp; / &nbsp; '+data.length+' CÂU</small><section><figure>'+art(['cone','tri','box','pyr','cone','ball','abc','d','d','chain','chain'][topic+1])+'</figure><div><h1>Hình học, lượng giác và đạo hàm</h1>Thử đọc công thức trước khi nhìn đáp án. Chọn một chủ đề hoặc trộn câu hỏi từ nhiều chủ đề.<p>Đã làm '+seen.size+'/'+all.length+' câu · Cần ôn '+wrong.size+' câu</p><progress max="'+all.length+'" value="'+seen.size+'"></progress></div></section>'+tabs('home')+'<div class="row"><button class="go" onclick="start(pool())">Luyện '+pool().length+' câu →</button>'+(pool().length>10?'<button onclick="start(mix(pool()).slice(0,10))">10 câu ngẫu nhiên</button>':'')+review()+'</div>'}
+function note(g){return +g>=6?'<small>u, v, w là các hàm khả vi của x. Góc tính bằng radian. Xét nơi công thức xác định, với cơ số logarit dương khác 1.</small>':''}
+function book(){clearTimeout(timer);locked=true;app.innerHTML='<h1>Sổ công thức</h1>'+tabs('book')+(topic<0||topic>=6?note(6):'')+'<p><input type="search" aria-label="Tìm công thức" placeholder="Tìm theo tên hoặc ký hiệu…" oninput="filterBook(this.value)"></p>'+pool().map(i=>'<details><summary><small>'+names[data[i][0]]+' · </small>'+data[i][2]+'</summary><em>'+data[i][3]+'</em><p>'+data[i][7]+'</p></details>').join('')}
+function filterBook(s){for(const el of app.querySelectorAll('details'))el.hidden=!el.textContent.toLowerCase().includes(s.trim().toLowerCase())}
 function start(a){clearTimeout(timer);deck=mix(a);score=pos=0;show()}
 function show(){
 locked=false
 let [g,k,q,...rest]=data[deck[pos]]
 choices=mix(rest.slice(0,4))
-app.innerHTML='<div class="row"><small>Câu '+(pos+1)+' / '+deck.length+'</small><b>Đúng '+score+'</b></div><progress max="'+deck.length+'" value="'+pos+'"></progress><section><figure>'+art(k)+'</figure><div><small>'+names[g]+'</small><h2>'+q+'</h2></div></section><div id="opts">'+choices.map((c,i)=>'<button onclick="pick('+i+')"><b>'+'ABCD'[i]+'</b>'+c+'</button>').join('')+'</div><div aria-live="polite" id="result" style="margin-top:16px"></div>'
+app.innerHTML='<div class="row"><small>Câu '+(pos+1)+' / '+deck.length+'</small><b>Đúng '+score+'</b></div><progress max="'+deck.length+'" value="'+pos+'"></progress><section><figure>'+art(k)+'</figure><div><small>'+names[g]+'</small><h2>'+q+'</h2>'+note(g)+'</div></section><div id="opts">'+choices.map((c,i)=>'<button onclick="pick('+i+')"><b>'+'ABCD'[i]+'</b>'+ '<span>'+c+'</span></button>').join('')+'</div><div aria-live="polite" id="result" style="margin-top:16px"></div>'
 window.scrollTo(0,0)}
 function pick(i){
 if(locked)return
