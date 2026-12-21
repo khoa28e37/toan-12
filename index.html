@@ -1,0 +1,84 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hình không gian · Toán 12</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6fa;color:#17294a;font:16px/1.55 system-ui;margin:0}main{max-width:930px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}header{margin-bottom:30px}strong{letter-spacing:2px;font-size:14px}strong i{background:#224ec4;padding:6px 10px;border-radius:10px;color:white}button,select{font:inherit;border:1px solid #cad4e5;background:white;color:inherit;padding:11px 16px;border-radius:13px;font-weight:600;cursor:pointer}button:disabled{cursor:default}button:enabled:hover{border-color:#345cf7;box-shadow:0 3px 12px #263b7015}.go{background:#244ac3;color:white;border-color:transparent}article{padding:clamp(16px,4vw,36px);background:white;border:1px solid #dae1ee;border-radius:24px;box-shadow:0 10px 36px #13264608}h1{font-size:clamp(24px,4vw,36px);line-height:1.25;margin:10px 0 20px;letter-spacing:-.7px}h2{font-size:22px;line-height:1.45}small,label{font-size:14px;color:#526580}input{accent-color:#244ac3}section{display:grid;grid-template-columns:32% 1fr;gap:24px;align-items:center;margin:18px 0}figure{margin:0;border-radius:18px;background-color:#eef4ff;background-image:radial-gradient(#cad9f5 1px,transparent 1px);background-size:16px 16px;text-align:center;color:#224aa9;font-weight:650;padding:15px}svg{width:100%;height:190px;display:block}#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#opts button{display:flex;align-items:center;text-align:left;gap:12px;font:21px Georgia,serif;overflow-wrap:anywhere;min-height:68px}b{font:600 14px system-ui;border-radius:8px;background:#edf1f9;padding:6px 10px;color:#36518b}.yes,.no{padding:16px;border-radius:14px;margin-bottom:14px}.yes,#opts .yes{background:#ddf8eb;color:#066445;border-color:#259472}.no,#opts .no{background:#fff0ed;color:#a33328;border-color:#df7464}#opts button{margin:0}progress{width:100%;accent-color:#2455d1;height:12px}footer{margin:18px 0}details{border-top:1px solid #dde4ef;padding:12px 0}summary{cursor:pointer}em{font:24px Georgia;color:#244ac3}p{margin:10px 0 18px}#tags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tag{font-size:14px;padding:8px 13px} @media(max-width:650px){section{grid-template-columns:1fr;gap:4px}svg{height:125px}main{padding:12px}figure{padding:7px}#opts{grid-template-columns:1fr;gap:8px}#opts button{min-height:48px;font-size:19px;padding:9px}header{margin-bottom:16px}h2{font-size:18px}button{font-size:14px}}
+</style>
+<main><header><strong><i>∑</i> TOÁN 12</strong><div><button onclick="home()">Luyện tập</button> <button onclick="book()">Tra công thức</button></div></header><article id="app"></article><footer class="row"><label><input id="auto" type="checkbox" checked> Đúng thì chuyển sau 1 giây</label><small id="note">Tiến độ lưu trên trình duyệt này</small></footer></main>
+<script>
+const names=['Diện tích đáy','Hộp và lăng trụ','Chóp và chóp cụt','Trụ và nón','Cầu và bán cầu'];
+const data=`0|tri|Tam giác đều cạnh a có diện tích bằng bao nhiêu?|a²√3/4|a²√3/2|a²/2|3a²/4|Đường cao bằng a√3/2. Lấy một nửa tích cạnh đáy và đường cao.
+0|hex|Lục giác đều cạnh a có diện tích bằng bao nhiêu?|3a²√3/2|a²√3/4|3a²|6a²√3|Chia từ tâm thành 6 tam giác đều cạnh a rồi cộng diện tích.
+0|circle|Diện tích hình tròn bán kính r là gì?|πr²|2πr|πr²/2|4πr²|Ghép các quạt nhỏ thành hình gần chữ nhật, đáy tiến tới πr và chiều cao tiến tới r.
+0|trap|Hình thang có hai đáy a, b và chiều cao h. Diện tích bằng gì?|(a+b)h/2|(a+b)h|abh/2|(a−b)h/2|Ghép hai hình thang giống nhau thành hình bình hành đáy a+b, cao h.
+0|tri|Hai cạnh a, b của tam giác tạo góc C. Diện tích bằng gì?|ab sin C/2|ab cos C/2|ab sin C|ab/2|Với đáy a, chiều cao tương ứng là b sin C.
+1|box|Khối hộp chữ nhật có ba kích thước a, b, c. Thể tích bằng gì?|abc|abc/3|2(ab+bc+ca)|a+b+c|Đáy có diện tích ab. Nhân với chiều cao c.
+1|box|Hộp chữ nhật kín có ba kích thước a, b, c. Diện tích toàn phần bằng gì?|2(ab+bc+ca)|ab+bc+ca|ab+2c(a+b)|2c(a+b)|Có ba cặp mặt đối diện. Diện tích mỗi cặp bằng hai lần diện tích một mặt.
+1|box|Bể không nắp đáy vuông cạnh a, cao h. Cần bao nhiêu diện tích kính?|a²+4ah|2a²+4ah|4ah|a²+2ah|Đếm một đáy a² và bốn mặt bên, mỗi mặt ah.
+1|prism|Khối lăng trụ xiên có diện tích đáy B, chiều cao h và cạnh bên l. Thể tích bằng gì?|Bh|Bl|Bh/3|2Bh|Dùng khoảng cách vuông góc giữa hai đáy. Mọi lát cắt song song với đáy đều có diện tích B.
+1|box|Lăng trụ đứng có chu vi đáy P, diện tích đáy B và chiều cao h. Diện tích xung quanh bằng gì?|Ph|Ph/2|Ph+2B|Bh|Trải các mặt bên thành hình chữ nhật có chiều dài P và chiều rộng h.
+1|tp|Lăng trụ đứng đáy tam giác đều cạnh a, cao h. Diện tích toàn phần bằng gì?|a²√3/2 + 3ah|a²√3/4 + 3ah|a²√3/2 + 2ah|3ah|Hai tam giác đều góp a²√3/2. Ba hình chữ nhật góp 3ah.
+1|box|Khối lập phương cạnh a có diện tích toàn phần bằng gì?|6a²|4a²|a³|12a|Có sáu mặt vuông bằng nhau. Bốn mặt chỉ là phần xung quanh.
+2|pyr|Khối chóp có diện tích đáy B và chiều cao h. Thể tích bằng gì?|Bh/3|Bh|Bh/2|3Bh|Diện tích lát cắt tăng theo bình phương khoảng cách từ đỉnh. Giá trị trung bình bằng B/3.
+2|pyr|Chóp đều có chu vi đáy P và trung đoạn d (đường cao mặt bên). Diện tích xung quanh bằng gì?|Pd/2|Pd|Pd/3|P²/2|Cộng các tam giác bên có cùng chiều cao d. Tổng độ dài đáy của chúng là P.
+2|pyr|Chóp tứ giác đều có cạnh đáy a, cạnh bên b. Chiều cao bằng gì?|√(b²−a²/2)|√(b²−a²/4)|√(b²−a²)|√(a²+b²)|Từ tâm đáy đến một đỉnh là nửa đường chéo a√2/2. Áp dụng Pythagore với cạnh huyền b.
+2|cut|Chóp cụt có hai diện tích đáy A, B và chiều cao h. Thể tích bằng gì?|h(A+B+√(AB))/3|h(A+B−√(AB))/3|h(A+B)/2|(A+B+√(AB))/3|Lấy chóp lớn trừ chóp nhỏ. Hiệu hai lập phương cho dấu cộng trước √(AB). Nhớ nhân h.
+2|cut|Chóp cụt đều có chu vi hai đáy P, Q và chiều cao mặt bên d. Diện tích xung quanh bằng gì?|(P+Q)d/2|(P+Q)d|(P−Q)d/2|PQ/2|Mỗi mặt bên là hình thang. Cộng hai đáy của tất cả các hình thang được P+Q.
+2|tet|Tứ diện có ba cạnh chung đỉnh đôi một vuông góc dài a, b, c. Thể tích bằng gì?|abc/6|abc/3|abc/2|abc|Chọn đáy là tam giác vuông diện tích ab/2. Cạnh c vuông góc với đáy. Nhân thêm 1/3.
+3|cyl|Khối trụ bán kính r, cao h. Thể tích bằng gì?|πr²h|πr²h/3|2πrh|2πr²h|Nhân diện tích hình tròn đáy với chiều cao.
+3|cyl|Hình trụ bán kính r, cao h. Diện tích xung quanh bằng gì?|2πrh|πrh|2πr(r+h)|πr²h|Trải mặt cong thành hình chữ nhật có hai cạnh 2πr và h.
+3|cyl|Lon hình trụ kín bán kính r, cao h. Diện tích toàn phần bằng gì?|2πr(r+h)|πr(r+2h)|2πrh|πr(r+h)|Cộng hai hình tròn và mặt xung quanh được 2πr² + 2πrh.
+3|cone|Hình nón bán kính r, đường sinh l và chiều cao h. Diện tích xung quanh bằng gì?|πrl|2πrl|πrh|πr(r+l)|Trải mặt bên thành quạt tròn bán kính l, cung dài 2πr. Lấy nửa tích hai đại lượng này.
+3|cone|Khối nón bán kính r, đường sinh l và chiều cao h. Thể tích bằng gì?|πr²h/3|πr²l/3|πr²h|πrh²/3|Dùng chiều cao vuông góc h. Khối nón chiếm một phần ba thể tích khối trụ cùng đáy và chiều cao.
+3|cone|Hình nón bán kính r, cao h. Đường sinh l bằng gì?|√(r²+h²)|√(h²−r²)|r+h|√(r²+h²)/2|Cắt qua trục. Đường sinh là cạnh huyền của tam giác vuông có hai cạnh góc vuông r và h.
+3|cone|Hình nón bán kính r, đường sinh l. Diện tích toàn phần bằng gì?|πr(r+l)|2πr(r+l)|πrl|πr(2r+l)|Cộng mặt bên πrl với đúng một đáy πr².
+3|fr|Nón cụt có hai bán kính R, r và đường sinh l. Diện tích xung quanh bằng gì?|π(R+r)l|2π(R+r)l|π(R−r)l|π(R²+r²)|Lấy trung bình hai chu vi 2πR và 2πr rồi nhân với đường sinh.
+3|fr|Khối nón cụt có hai bán kính R, r và chiều cao h. Thể tích bằng gì?|πh(R²+Rr+r²)/3|πh(R²−Rr+r²)/3|πh(R+r)²/3|πh(R²+r²)/2|Thay hai diện tích đáy vào công thức chóp cụt. Trung bình nhân của hai diện tích là πRr.
+4|ball|Mặt cầu bán kính R có diện tích bằng gì?|4πR²|πR²|2πR²|4πR³/3|Diện tích mặt cầu bằng bốn lần diện tích hình tròn lớn.
+4|ball|Khối cầu bán kính R có thể tích bằng gì?|4πR³/3|4πR²|2πR³/3|πR³/3|Khối cầu chiếm 2/3 thể tích khối trụ bao ngoài có bán kính R và chiều cao 2R.
+4|half|Bán cầu bán kính R có diện tích phần cong bằng gì?|2πR²|3πR²|4πR²|πR²|Phần cong chiếm một nửa mặt cầu. Chưa tính phần đáy phẳng.
+4|half|Bán cầu bán kính R tính cả đáy phẳng có diện tích bằng gì?|3πR²|2πR²|4πR²|πR²|Cộng mặt cong 2πR² với đáy tròn πR².
+4|half|Khối bán cầu bán kính R có thể tích bằng gì?|2πR³/3|4πR³/3|πR³/3|2πR²|Chia đôi thể tích khối cầu theo mặt phẳng qua tâm.`.split('\n').map(s=>s.split('|'))
+const paths={
+tri:'M25 145L100 15L175 145Z',hex:'M20 85L60 16H140L180 85L140 154H60Z',trap:'M15 140L55 35H145L185 140Z',
+box:'M20 53L75 22H177V116L122 148H20ZM20 53H122L177 22M122 53V148',
+prism:'M12 76L40 48H121L188 97L160 125H79ZM12 76H93L121 48M93 76L160 125',
+tp:'M20 138L66 52L136 21L182 107L112 138ZM66 52L112 138M20 138L90 107L182 107M90 107L136 21',
+pyr:'M21 115L100 12L181 115L112 150ZM100 12L112 150',
+tet:'M24 137L74 20L179 137L24 137L74 103L179 137M74 20V103',
+cut:'M20 115L55 42L96 58L145 42L180 115L105 147ZM96 58L105 147M55 42L102 26L145 42'};
+function art(k){
+const e=(y,r,t)=>'<ellipse cx="100" cy="'+y+'" rx="'+r+'" ry="'+t+'"/>'
+let d=paths[k]?'<path d="'+paths[k]+'"/>':k==='circle'||k==='ball'?e(85,69,69)+(k==='ball'?e(85,69,19):''):k==='half'?'<path d="M25 115A75 75 0 0 1 175 115"/>'+e(115,75,21):'<path d="'+(k==='cone'?'M30 133L100 14L170 133':k==='cyl'?'M30 133V35H170V133':'M30 133L61 35H139L170 133')+'"/>'+e(133,70,19)+(k==='cone'?'':e(35,k==='cyl'?70:39,16))
+if(['cyl','cone','fr','tri','pyr'].includes(k))d+='<path stroke="#d77628" stroke-dasharray="5 4" fill="none" d="M100 '+(k==='cyl'||k==='fr'?35:15)+'V'+(k==='tri'?145:k==='pyr'?115:133)+'"/>'
+return '<svg aria-hidden="true" viewBox="0 0 200 170" stroke="#2454bd" stroke-width="2.4" stroke-linejoin="round" fill="#739ffa" fill-opacity=".24">'+d+'</svg>'}
+const $=id=>document.getElementById(id),app=$('app'),all=data.map((_,i)=>i),key='toan12.geo.v1'
+let wrong=new Set(),seen=new Set(),topic=-1,deck=[],pos,score,timer,locked,choices
+try{let v=JSON.parse(localStorage.getItem(key));if(v){wrong=new Set(v.w);seen=new Set(v.s);$('auto').checked=v.a}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify({w:[...wrong],s:[...seen],a:$('auto').checked}))}catch{$('note').textContent='Chỉ lưu trong phiên này'}}
+$('auto').onchange=()=>{clearTimeout(timer);save()}
+function mix(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function pool(){return all.filter(i=>topic<0||+data[i][0]===topic)}
+function tabs(f){return '<div id="tags">'+['Tất cả',...names].map((n,i)=>'<button class="tag '+(topic===i-1?'go':'')+'" onclick="topic='+(i-1)+';'+f+'()">'+n+'</button>').join('')+'</div>'}
+function review(){return wrong.size?'<button onclick="start([...wrong])">Ôn câu sai ('+wrong.size+')</button>':''}
+function home(){clearTimeout(timer);locked=true;app.innerHTML='<small>HÌNH HỌC KHÔNG GIAN &nbsp; / &nbsp; '+data.length+' CÂU</small><section><figure>'+art('cone')+'</figure><div><h1>Diện tích & thể tích</h1>Thử đọc công thức trước khi nhìn đáp án. Chọn một chủ đề hoặc luyện xen kẽ các hình.<p>Đã làm '+seen.size+'/'+all.length+' câu · Cần ôn '+wrong.size+' câu</p><progress max="'+all.length+'" value="'+seen.size+'"></progress></div></section>'+tabs('home')+'<div class="row"><button class="go" onclick="start(pool())">Luyện '+pool().length+' câu →</button>'+(pool().length>10?'<button onclick="start(mix(pool()).slice(0,10))">10 câu ngẫu nhiên</button>':'')+review()+'</div>'}
+function book(){clearTimeout(timer);locked=true;app.innerHTML='<h1>Sổ công thức</h1>'+tabs('book')+pool().map(i=>'<details><summary>'+data[i][2]+'</summary><em>'+data[i][3]+'</em><p>'+data[i][7]+'</p></details>').join('')}
+function start(a){clearTimeout(timer);deck=mix(a);score=pos=0;show()}
+function show(){
+locked=false
+let [g,k,q,...rest]=data[deck[pos]]
+choices=mix(rest.slice(0,4))
+app.innerHTML='<div class="row"><small>Câu '+(pos+1)+' / '+deck.length+'</small><b>Đúng '+score+'</b></div><progress max="'+deck.length+'" value="'+pos+'"></progress><section><figure>'+art(k)+'</figure><div><small>'+names[g]+'</small><h2>'+q+'</h2></div></section><div id="opts">'+choices.map((c,i)=>'<button onclick="pick('+i+')"><b>'+'ABCD'[i]+'</b>'+c+'</button>').join('')+'</div><div aria-live="polite" id="result" style="margin-top:16px"></div>'
+window.scrollTo(0,0)}
+function pick(i){
+if(locked)return
+locked=true
+let id=deck[pos],q=data[id],ok=choices[i]===q[3]
+seen.add(id)
+if(ok){score++;wrong.delete(id)}else wrong.add(id)
+save()
+Array.from($('opts').children).forEach((b,j)=>{b.disabled=true;b.className=choices[j]===q[3]?'yes':i===j?'no':''})
+$('result').innerHTML='<div class="'+(ok?'yes':'no')+'"><strong>'+(ok?'Đúng rồi!':'Đáp án đúng là '+q[3])+'</strong><br>'+q[7]+'</div><button class="go" onclick="next()">'+(pos+1===deck.length?'Xem kết quả':'Câu tiếp theo →')+'</button>'
+if(ok&&$('auto').checked)timer=setTimeout(next,1000);else $('result').scrollIntoView({block:'nearest'})}
+function next(){clearTimeout(timer);if(++pos<deck.length)return show()
+app.innerHTML='<small>KẾT QUẢ LƯỢT NÀY</small><h1>Đúng '+score+' / '+deck.length+' câu</h1><div class="row">'+review()+'<button class="go" onclick="start(deck)">Làm lại</button><button onclick="home()">Đổi chủ đề</button></div><p>Các câu còn sai từ mọi lượt được giữ lại đến khi bạn trả lời đúng.</p>'+deck.filter(i=>wrong.has(i)).map(i=>'<details><summary>'+data[i][2]+'</summary><em>'+data[i][3]+'</em><p>'+data[i][7]+'</p></details>').join('');window.scrollTo(0,0)}
+home()
+</script></html>
